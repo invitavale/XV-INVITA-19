@@ -3853,3 +3853,18 @@ html.intro-activa body { overflow: hidden; height: 100%; }
 .carousel-item[data-pos="fuera"] { transform: translateX(-125%) rotate(-16deg); opacity: 0; }
 
 .carousel-btn { z-index: 30 !important; }
+
+/* Nombre del invitado y confirmación (panel de Invitavale) */
+.pase[hidden] { display: none; }
+.pase p { margin: 0; }
+.pase h3 { margin: 0.35rem 0 0.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+#iv-confirmar { width: 100%; box-sizing: border-box; }
+#iv-confirmar { --iv-acento: #1F7FAF; --iv-sobre: #fff; --iv-suave: #33658c; --iv-borde: rgba(43, 143, 191, 0.5); --iv-fondo: #fff; --iv-titulo: 'Playfair Display', serif; color: #0E3A5C; }
+#iv-confirmar .iv-h { color: #0E3A5C; }
+/* El nombre va en la entrada, antes de tocar la pantalla */
+.pase { box-sizing: border-box; width: 100%; max-width: 460px; margin: -1rem auto 2rem; font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.4; color: #E6F0F7; text-align: center; text-shadow: 0 1px 8px #04182b; animation: paseEntra 0.9s ease-out both; }
+.pase h2 { margin: 0.2rem 0 0; font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(1.65rem, 7.8vw, 2.1rem); line-height: 1.2; color: #fff; overflow-wrap: anywhere; text-wrap: balance; text-shadow: 0 0 16px rgba(140, 203, 227, 0.8), 0 2px 8px #04182b; }
+.pase.nombre-largo h2 { font-size: clamp(1.35rem, 6.2vw, 1.75rem); }
+@media (max-height: 640px) { .pase { margin: -1.6rem auto 1.2rem; } }
+@keyframes paseEntra { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .pase { animation: none; } }

@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeCountdown();
     initializeCarousel();
     initializeParallax();
-    initializeGuestGreeting();
 });
 
 /* ===========================================================
@@ -187,61 +186,6 @@ function spawnMagicSparkles() {
     }
 }
 
-// Sección de saludo personalizado por invitado/familia, leída desde la URL.
-// Formatos soportados:
-//   ?invitados=Juan Arias,Yerianny Arias,Valery Arias
-//   ?familia=Arias
-// Muestra un badge con el total, título "Invitados", el número de
-// acompañantes (si aplica) y cada nombre como fila con colores intercalados
-// de la paleta del sitio (marrón / dorado), ciclando si hay más de 4 nombres.
-function initializeGuestGreeting() {
-    const params = new URLSearchParams(window.location.search);
-    const invitadosParam = params.get('invitados');
-    const familiaParam = params.get('familia');
-
-    const section = document.getElementById('guestSection');
-    const badge = document.getElementById('guestBadge');
-    const subtitle = document.getElementById('guestSubtitle');
-    const greeting = document.getElementById('guestGreeting');
-    if (!section || !badge || !subtitle || !greeting) return;
-
-    let names = [];
-
-    if (invitadosParam) {
-        names = invitadosParam.split(',').map(n => decodeURIComponent(n.trim())).filter(Boolean);
-    } else if (familiaParam) {
-        names = [`Familia ${familiaParam.trim()}`];
-    }
-
-    if (names.length === 0) return;
-
-    // Badge con el total de invitados
-    badge.textContent = names.length;
-
-    // Subtítulo de acompañantes: solo tiene sentido cuando hay más de un
-    // nombre individual (no aplica al formato "Familia X")
-    const companions = invitadosParam ? names.length - 1 : 0;
-    if (companions > 0) {
-        subtitle.textContent = `(${companions} acompañante${companions > 1 ? 's' : ''})`;
-        subtitle.style.display = 'block';
-    } else {
-        subtitle.style.display = 'none';
-    }
-
-    // Limpiar contenido previo
-    greeting.innerHTML = '';
-
-    names.forEach((name, index) => {
-        const nameSpan = document.createElement('span');
-        const colorIndex = (index % 4) + 1;
-        nameSpan.className = `guest-name color-${colorIndex}`;
-        nameSpan.textContent = name;
-        greeting.appendChild(nameSpan);
-    });
-
-    section.style.display = 'block';
-}
-
 function toggleMusic() {
     const audio = document.getElementById('bgMusic');
     if (!audio) return;
@@ -267,7 +211,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2027-03-20T19:00:00').getTime();
+    const targetDate = new Date(document.body.dataset.ivFecha) /* la fecha va en <body data-iv-fecha> */.getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -469,41 +413,6 @@ function sharePhotos() {
     aquiVaEsto('Aquí va el enlace del álbum para subir las fotos.');
 }
 
-// Confirmación por WhatsApp
-const WHATSAPP_CONFIRMACION = ''; // Aquí va el número de WhatsApp (ej. 1809XXXXXXX)
-
-function unirNombres(lista) {
-    if (lista.length === 1) return lista[0];
-    return lista.slice(0, -1).join(', ') + ' y ' + lista[lista.length - 1];
-}
-
-function mensajeConfirmacion() {
-    const params = new URLSearchParams(window.location.search);
-    const invitados = (params.get('invitados') || '').split(',').map(n => n.trim()).filter(Boolean);
-    const familia = (params.get('familia') || '').trim();
-    const cierre = ' ¡Muchas gracias por la invitación! 💙';
-
-    if (invitados.length > 1) {
-        return `¡Hola! Somos ${unirNombres(invitados)} y confirmamos nuestra asistencia (${invitados.length} personas) a los XV años de Yerianny.` + cierre;
-    }
-    if (invitados.length === 1) {
-        return `¡Hola! Soy ${invitados[0]} y confirmo mi asistencia a los XV años de Yerianny.` + cierre;
-    }
-    if (familia) {
-        return `¡Hola! Somos la Familia ${familia} y confirmamos nuestra asistencia a los XV años de Yerianny.` + cierre;
-    }
-    return '¡Hola! Confirmo mi asistencia a los XV años de Yerianny.' + cierre;
-}
-
-function confirmAttendance() {
-    if (!WHATSAPP_CONFIRMACION) {
-        aquiVaEsto('Aquí va el enlace de WhatsApp para confirmar tu asistencia.');
-        return;
-    }
-    const url = `https://wa.me/${WHATSAPP_CONFIRMACION}?text=${encodeURIComponent(mensajeConfirmacion())}`;
-    window.open(url, '_blank');
-}
-
 // Sistema de Toast
 function showToast(title, message) {
     const toast = document.getElementById('toast');
@@ -597,3 +506,9 @@ function showToast(title, message) {
     for (let i = 0; i < Math.round(MAX_BURBUJAS * 0.7); i++) crearBurbuja(true);
     setInterval(() => crearBurbuja(false), INTERVALO_MS);
 })();
+
+// Nombre del invitado en la entrada: los nombres muy largos usan una letra más pequeña
+document.addEventListener('invitavale:listo', e => {
+    const pase = document.querySelector('.pase');
+    if (pase && e.detail) pase.classList.toggle('nombre-largo', e.detail.nombre.length > 24);
+});
