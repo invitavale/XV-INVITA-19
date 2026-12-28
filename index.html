@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="hero-pending intro-activa">
+<html lang="es" class="intro-activa">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,14 +7,14 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Yerianny Rosario - Mis XV años</title>
-    <meta name="description" content="Te espero para compartir la alegría de mis XV años. 13 de noviembre de 2027.">
+    <meta name="description" content="Te espero para compartir la alegría de mis XV años. 31 de diciembre de 2027.">
     <!-- Vista previa al compartir (WhatsApp, Facebook, etc.) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Invitavale">
     <meta property="og:locale" content="es_DO">
     <meta property="og:url" content="https://invitavale.com/XV-INVITA-19/">
     <meta property="og:title" content="Yerianny · Mis XV años">
-    <meta property="og:description" content="Te espero para compartir la alegría de mis XV años. 13 de noviembre de 2027.">
+    <meta property="og:description" content="Te espero para compartir la alegría de mis XV años. 31 de diciembre de 2027.">
     <meta property="og:image" content="https://invitavale.com/XV-INVITA-19/portada-whatsapp.jpg">
     <meta property="og:image:secure_url" content="https://invitavale.com/XV-INVITA-19/portada-whatsapp.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -23,14 +23,15 @@
     <meta property="og:image:alt" content="Yerianny con su corona en la playa">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://invitavale.com/XV-INVITA-19/portada-whatsapp.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="intro-poster.jpg">
     <link rel="preload" as="image" href="foto0.jpg" imagesizes="100vw">
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="ccs-2.css?v=yerianny-20261224-5">
+    <link rel="preload" href="gv.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="mar.css?v=1">
 </head>
-<body data-iv-fecha="2027-11-13T19:00:00-04:00">
+<!-- PARA PERSONALIZAR: la fecha mueve sola la cuenta regresiva. El enlace de fotos dibuja solo el código QR. -->
+<body data-iv-fecha="2027-12-31T19:00:00-04:00"
+      data-fotos="https://photos.app.goo.gl/719u5sBdyWCSHy4w8"
+      data-mapa="https://www.google.com/maps/search/?api=1&amp;query=Santo+Domingo,+Rep%C3%BAblica+Dominicana">
     <!-- Intro en video: el primer toque abre la invitación y activa la música -->
     <div id="introVideo" class="intro" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
         <div class="intro-fondo" aria-hidden="true"></div>
@@ -41,7 +42,7 @@
 
         <div class="intro-portada">
             <div class="intro-concha" aria-hidden="true"></div>
-            <p class="intro-fecha">13.11.2027</p>
+            <p class="intro-fecha">31.12.2027</p>
             <h1 class="intro-nombre">Yerianny</h1>
             <p class="intro-xv">Mis XV años</p>
             <!-- Invitado: solo sale con el enlace personal (?i=CODIGO) del panel de Invitavale -->
@@ -65,260 +66,28 @@
     <!-- Música de fondo -->
     <audio id="bgMusic" src="musica.mp3" preload="auto" loop></audio>
 
-    <!-- Reproductor de música -->
-    <div id="musicPlayer" class="music-player" style="display: none;">
-        <button id="musicToggle" class="music-button animated-volume" title="Reproducir/Pausar música">
-            <svg id="volumeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <defs>
-                    <linearGradient id="volumeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#5FB4D6;stop-opacity:1" />
-                        <stop offset="50%" style="stop-color:#2B8FBF;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#0E3A5C;stop-opacity:1" />
-                    </linearGradient>
-                </defs>
-                <!-- Altavoz -->
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" 
-                         fill="url(#volumeGradient)" stroke="url(#volumeGradient)" class="speaker">
-                    <animateTransform attributeName="transform" type="scale" 
-                        values="1;1.1;1" dur="2s" repeatCount="indefinite"/>
-                </polygon>
-                
-                <!-- Ondas sonoras animadas -->
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" 
-                      stroke="url(#volumeGradient)" stroke-width="2" fill="none" opacity="0" class="sound-wave-outer">
-                    <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" begin="0s"/>
-                    <animate attributeName="stroke-width" values="1.5;2.5;1.5" dur="1.5s" repeatCount="indefinite" begin="0s"/>
-                </path>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.08" 
-                      stroke="url(#volumeGradient)" stroke-width="2" fill="none" opacity="0" class="sound-wave-inner">
-                    <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
-                    <animate attributeName="stroke-width" values="1.5;2.5;1.5" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
-                </path>
-                
-                <!-- Partículas de sonido -->
-                <circle cx="13" cy="8" r="0.5" fill="#5FB4D6" opacity="0" class="sound-particle">
-                    <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite" begin="0s"/>
-                    <animateTransform attributeName="transform" type="translate" values="0,0;3,-2" dur="1s" repeatCount="indefinite" begin="0s"/>
-                </circle>
-                <circle cx="13" cy="16" r="0.5" fill="#2B8FBF" opacity="0" class="sound-particle">
-                    <animate attributeName="opacity" values="0;1;0" dur="1.2s" repeatCount="indefinite" begin="0.3s"/>
-                    <animateTransform attributeName="transform" type="translate" values="0,0;3,2" dur="1.2s" repeatCount="indefinite" begin="0.3s"/>
-                </circle>
-                <circle cx="13" cy="12" r="0.8" fill="#0E3A5C" opacity="0" class="sound-particle">
-                    <animate attributeName="opacity" values="0;1;0" dur="0.8s" repeatCount="indefinite" begin="0.6s"/>
-                    <animateTransform attributeName="transform" type="translate" values="0,0;4,0" dur="0.8s" repeatCount="indefinite" begin="0.6s"/>
-                </circle>
-            </svg>
-        </button>
-    </div>
-    
-    <main>
-    <!-- Hero Section dividida 50/50 -->
-    <div class="hero-wrapper">
-        <div class="floral-divider floral-divider--hero-top" aria-hidden="true">
-            <img src="floral-divider-trimmed.png" alt="">
-        </div>
-        <div class="site-container hero-container">
-            <div class="hero-split hero-split--single">
-                <!-- Portada única con imagen y efecto scroll -->
-                <div class="hero-left">
-                    <div class="hero-left-bg"></div>
-                    <div class="hero-overlay"></div>
-                    <div class="hero-content">
-                        <div class="hero-text">
-                            <div class="date">13.11.2027</div>
-                            <h1 class="names">Yerianny</h1>
-                            <div class="hero-xv-title">Mis XV años</div>
-                            <p class="quote">Te espero para compartir la alegría de esa noche que será para mí mágica,<br class="hero-message-break"> inolvidable y única.</p>
-                        </div>
-                    </div>
-                    <!-- Capa de destellos mágicos de la portada -->
-                    <div id="magicLayer" class="magic-layer" aria-hidden="true"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Content -->
-    <div class="page-shell">
-        <div class="content">
-            <div class="site-container">
-            <div class="floral-divider floral-divider--hero-bottom" aria-hidden="true">
-                <img src="floral-divider-trimmed.png" alt="">
-            </div>
-            <!-- Countdown -->
-            <section class="countdown-section section-shadow-seam">
-                <h2 class="section-title">Faltan</h2>
-                <div class="countdown-container">
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="days">00</div>
-                        <div class="countdown-label">DÍAS</div>
-                    </div>
-                    <div class="countdown-separator">|</div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="hours">00</div>
-                        <div class="countdown-label">HS</div>
-                    </div>
-                    <div class="countdown-separator">|</div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="minutes">00</div>
-                        <div class="countdown-label">MIN</div>
-                    </div>
-                    <div class="countdown-separator">|</div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="seconds">00</div>
-                        <div class="countdown-label">SEG</div>
-                    </div>
-                </div>
-            </section>
+    <button id="musica" type="button" aria-label="Pausar música" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke-linejoin="round"/><path class="on" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 
-            <!-- Ceremony & Celebration -->
-            <section class="events-section section-shadow-seam ceremony-section">
-                <div class="events-container">
-            <!-- Ceremony -->
-                    <div class="event-card">
-                        <div class="event-icon animated-heart">
-                            <img class="icono-invitacion icono-tiara" src="icono-tiara.png" alt="" loading="lazy">
-                        </div>
-                        <h3 class="event-title">Celebración</h3>
-                        <div class="event-details">
-                            <h4>Día</h4>
-                            <p>Sábado 13 de Noviembre de 2027 - 7:00 PM</p>
-                        </div>
-                        <div class="event-details">
-                            <h4>Lugar</h4>
-                            <p>Salón Brisas del Coral</p>
-                            <p class="event-address">Calle Ejemplo #00, Ciudad Ficticia</p>
-                        </div>
-                        <button class="btn-wedding" onclick="aquiVaEsto('Aquí va el enlace de la ubicación en el mapa.')">¿Cómo llegar?</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Photo Gallery -->
-            <section class="gallery-section section-shadow-seam">
-                <div class="deco-divider deco-divider--top"></div>
-
-                <div class="gallery-container">
-                    <h2 class="section-title">Un recorrido de estos 15 años</h2>
-                    <p class="section-subtitle">Junto a personas que son muy importantes en mi vida</p>
-                    
-                    <div class="camera-icon animated-camera">
-                        <img class="icono-invitacion icono-camara" src="icono-camara.png" alt="" loading="lazy">
-                    </div>
-
-            <!-- Carrusel -->
-                    <div class="carousel-container">
-                        <button class="carousel-btn carousel-prev" id="prevBtn">❮</button>
-                        <div class="carousel-track-container">
-                            <div class="carousel-track" id="carouselTrack">
-                                <div class="carousel-item">
-                                    <img src="galeria1.jpg" alt="Yerianny con su vestido azul cielo en la playa">
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="galeria2.jpg" alt="Yerianny con su vestido azul de estrella de mar">
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="galeria3.jpg" alt="Yerianny junto a la concha y el pastel">
-                                </div>
-                            </div>
-                        </div>
-                        <button class="carousel-btn carousel-next" id="nextBtn">❯</button>
-                    </div>
-
-                    <div class="carousel-counter">
-                        <span id="currentSlide">1</span> / <span id="totalSlides">3</span> fotos
-                    </div>
-                </div>
-
-                <div class="deco-divider deco-divider--bottom"></div>
-            </section>
-
-            <!-- Party Information -->
-            <section class="party-section section-shadow-seam">
-                <div class="party-container">
-                    <h2 class="section-title">Detalles</h2>
-                    <p class="section-subtitle">Hagamos juntos una fiesta épica. Aquí algunos detalles a tener en cuenta.</p>
-
-                    <div class="party-grid">
-                        <div class="party-card">
-                            <div class="party-icon animated-dresscode">
-                                <img class="icono-invitacion icono-corbatin" src="icono-corbatin.png" alt="" loading="lazy">
-                            </div>
-                            <h3 class="event-title">Código de Vestimenta</h3>
-                            <p>Semi-formal, en tonos azul, lila, crema, blanco, plateado y rosado. Inspiración: debajo del mar.</p>
-                            <button class="btn-wedding" onclick="showDressCode()">Ver más</button>
-                        </div>
-                        <div class="party-card">
-                            <div class="party-icon animated-clipboard">
-                                <img class="icono-invitacion icono-camara-subir" src="icono-camara-subir.png" alt="" loading="lazy">
-                            </div>
-                            <h3 class="event-title">Comparte tus Fotos</h3>
-                            <p>Ayúdanos a capturar cada momento, sube las fotos que tomes durante la fiesta.</p>
-                            <button class="btn-wedding" onclick="sharePhotos()">Subir fotos</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Gifts & RSVP -->
-            <section class="gifts-section section-shadow-seam">
-                <div class="deco-divider deco-divider--top"></div>
-
-                <div class="gifts-container">
-                    <h2 class="section-title">Nuestro regalo es tu presencia</h2>
-                    <div class="gift-icon animated-gift">
-                        <img class="icono-invitacion icono-regalo" src="icono-regalo.png" alt="" loading="lazy">
-                    </div>
-                    <p class="section-subtitle gift-texto">Tu presencia es lo más importante para mí. Si además deseas hacerme un obsequio, tendremos una <strong>lluvia de sobres</strong>: el día de la fiesta habrá un lugar especial donde podrás dejar tu sobre con un detalle en efectivo.</p>
-                    <button class="btn-wedding" onclick="showSobres()">Ver lluvia de sobres</button>
-                </div>
-
-                <div class="deco-divider deco-divider--bottom"></div>
-            </section>
-
-            <section class="rsvp-section section-shadow-seam">
-                <div class="rsvp-container">
-                    <h2 class="section-title">Confirma tu asistencia</h2>
-                    <p class="section-subtitle">Tu respuesta me ayuda a preparar todo para recibirte</p>
-                    <div class="whatsapp-icon animated-whatsapp">
-                        <img class="icono-invitacion icono-formulario" src="icono-formulario.png" alt="" loading="lazy">
-                    </div>
-                    <!-- Confirmación del panel de Invitavale: se dibuja sola -->
-            <div id="iv-confirmar" data-placeholder="Déjame un mensaje (opcional)"></div>
-                </div>
-            </section>
-            </div>
-        </div>
-    </div>
-    </main>
-
-    <!-- Toast notification -->
-    <div id="toast" class="toast">
-        <div id="toastContent"></div>
-    </div>
-
-    <!-- Lluvia de sobres (imagen flotante) -->
-    <div id="sobresCard" class="vestimenta-flotante" role="dialog" aria-label="Lluvia de sobres" aria-hidden="true">
-        <button type="button" class="vestimenta-cerrar" onclick="closeSobres()" aria-label="Cerrar">×</button>
-        <img src="lluvia-sobres.jpg" alt="Lluvia de sobres: si deseas agradar a Yerianny con un obsequio especial, tendremos habilitada una lluvia de sobres para quienes deseen regalarle un presente en efectivo." loading="lazy">
-    </div>
-
-    <!-- Código de vestimenta (imagen flotante) -->
-    <div id="dressCodeCard" class="vestimenta-flotante" role="dialog" aria-label="Código de vestimenta" aria-hidden="true">
-        <button type="button" class="vestimenta-cerrar" onclick="closeDressCode()" aria-label="Cerrar">×</button>
-        <img src="vestimenta.jpg" alt="Vestimenta semi-formal en tonos azul, lila, crema, blanco, plateado y rosado. Inspiración: debajo del mar." loading="lazy">
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <h3>Yerianny Rosario</h3>
-            <p class="footer-date">13 de Noviembre de 2027</p>
-        </div>
-    </footer>
-
-    <script src="java2.js?v=yerianny-20261224-5"></script>
-    <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
+<div id="inv">
+<section class="hero"><img id="foto" src="foto0.jpg" alt="Yerianny en la playa"><div class="v"></div></section>
+<canvas id="agua1"></canvas>
+<div class="hero" style="position:absolute;top:0;left:0;right:0;pointer-events:none"><div class="t"><h1>Yerianny</h1><div class="xv">Mis XV años</div><div class="f">31 de diciembre de 2027</div></div></div>
+<section class="cta"><div class="t"><h2>Faltan</h2><div class="dias" id="d">368</div><div class="dl">días</div><div class="hms"><div><span id="h">08</span><small>horas</small></div><div><span id="m">02</span><small>min</small></div><div><span id="s">49</span><small>seg</small></div></div></div></section>
+<section class="cel cl"><svg class="on1" viewBox="0 0 430 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C90 -6 160 62 250 40S380 8 430 26V86H0Z" fill="#8fb9d9" opacity=".28"/><path d="M0 52C80 18 170 74 262 52S390 24 430 44V86H0Z" fill="#c4dcec" opacity=".45"/><path d="M0 70C90 36 176 88 270 66S396 44 430 62V87H0Z" fill="#f3f8fb"/></svg><img src="icono-tiara.png" alt=""><h2>Celebración</h2><div class="d">Viernes 31 de diciembre<br>7:00 p. m.</div><p class="l">Salón Brisas del Coral</p><p>Calle Ejemplo #00, Ciudad Ficticia</p><a class="btn" id="mapa" target="_blank" rel="noopener">¿Cómo llegar?</a><svg class="on2" viewBox="0 0 430 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C90 -6 160 62 250 40S380 8 430 26V86H0Z" fill="#8fb9d9" opacity=".28"/><path d="M0 52C80 18 170 74 262 52S390 24 430 44V86H0Z" fill="#c4dcec" opacity=".45"/><path d="M0 70C90 36 176 88 270 66S396 44 430 62V87H0Z" fill="#dfecf4"/></svg></section>
+<div class="fz"><section class="fo" id="fo"><img class="on" src="galeria1.jpg" alt=""><img loading="lazy" src="galeria2.jpg" alt=""><img loading="lazy" src="galeria3.jpg" alt=""></section>
+<div class="ft"><h2>Mis 15 años</h2><div class="pt" id="pt"><i class="on"></i><i></i><i></i></div></div><div style="height:130px"></div></div>
+<section class="ves cl"><svg class="on1" viewBox="0 0 430 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C90 -6 160 62 250 40S380 8 430 26V86H0Z" fill="#8fb9d9" opacity=".28"/><path d="M0 52C80 18 170 74 262 52S390 24 430 44V86H0Z" fill="#c4dcec" opacity=".45"/><path d="M0 70C90 36 176 88 270 66S396 44 430 62V87H0Z" fill="#f3f8fb"/></svg><h2>Código de vestimenta</h2><p style="margin-top:8px">Semi-formal.<br>Toca un color para ver ejemplos.</p><div class="looks" id="looks"><div class="look on"><img loading="lazy" src="vestir-azul1.jpg" alt="Ejemplo en azul"><img loading="lazy" src="vestir-azul2.jpg" alt="Ejemplo en azul"></div><div class="look"><img loading="lazy" src="vestir-lila1.jpg" alt="Ejemplo en lila"><img loading="lazy" src="vestir-lila2.jpg" alt="Ejemplo en lila"></div><div class="look"><img loading="lazy" src="vestir-crema1.jpg" alt="Ejemplo en crema"></div><div class="look"><img loading="lazy" src="vestir-blanco1.jpg" alt="Ejemplo en blanco"></div><div class="look"><img loading="lazy" src="vestir-plata1.jpg" alt="Ejemplo en plateado"></div><div class="look"><img loading="lazy" src="vestir-rosa1.jpg" alt="Ejemplo en rosado"><img loading="lazy" src="vestir-rosa2.jpg" alt="Ejemplo en rosado"></div></div><div class="pes" id="pes"><button class="pe on" aria-pressed="true"><i style="--c:#7ea9d6"></i>Azul</button><button class="pe" aria-pressed="false"><i style="--c:#b9a6df"></i>Lila</button><button class="pe" aria-pressed="false"><i style="--c:#efe2c8"></i>Crema</button><button class="pe" aria-pressed="false"><i style="--c:#fff"></i>Blanco</button><button class="pe" aria-pressed="false"><i style="--c:#b9c2cc"></i>Plateado</button><button class="pe" aria-pressed="false"><i style="--c:#efb6c6"></i>Rosado</button></div><svg class="on2" viewBox="0 0 430 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C90 -6 160 62 250 40S380 8 430 26V86H0Z" fill="#8fb9d9" opacity=".28"/><path d="M0 52C80 18 170 74 262 52S390 24 430 44V86H0Z" fill="#c4dcec" opacity=".45"/><path d="M0 70C90 36 176 88 270 66S396 44 430 62V87H0Z" fill="#dfecf4"/></svg></section>
+<section class="qr az" id="qr"><canvas id="agua2"></canvas><div class="t"><h2>Comparte tus fotos</h2><p style="margin-top:8px">Escanea el código y sube las que tomes en la fiesta.</p></div>
+<button class="esc" id="esc" aria-label="Código QR. Toca para repetir la animación"><span class="nido"><span class="tar"><canvas id="qrc" role="img" aria-label="Código QR para subir fotos"></canvas></span><span class="burb"></span></span><span class="anillo"></span></button><a class="btn" id="subir" target="_blank" rel="noopener">Subir fotos</a></section>
+<section class="reg cl"><svg class="on1" viewBox="0 0 430 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C90 -6 160 62 250 40S380 8 430 26V86H0Z" fill="#8fb9d9" opacity=".28"/><path d="M0 52C80 18 170 74 262 52S390 24 430 44V86H0Z" fill="#c4dcec" opacity=".45"/><path d="M0 70C90 36 176 88 270 66S396 44 430 62V87H0Z" fill="#f3f8fb"/></svg><h2 style="font-size:min(45px,11vw)">Tu presencia es mi regalo</h2><img src="icono-regalo.png" alt=""><p>Si deseas hacerme un obsequio, tendremos una lluvia de sobres el día de la fiesta.</p><button class="btn" data-v="l">Ver lluvia de sobres</button><svg class="on2" viewBox="0 0 430 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C90 -6 160 62 250 40S380 8 430 26V86H0Z" fill="#8fb9d9" opacity=".28"/><path d="M0 52C80 18 170 74 262 52S390 24 430 44V86H0Z" fill="#c4dcec" opacity=".45"/><path d="M0 70C90 36 176 88 270 66S396 44 430 62V87H0Z" fill="#dfecf4"/></svg></section>
+<section class="con"><div class="sob" aria-hidden="true"><svg viewBox="0 0 200 176"><defs><linearGradient id="pa" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9dfee"/></linearGradient></defs><path d="M14 80 100 18l86 62z" fill="#8fb4d2"/><path d="M14 80h172v84H14z" fill="#6f9abf"/><g class="tj"><path d="M36 30h128v120H36z" fill="#fff"/><path d="M43 37h114v106H43z" fill="none" stroke="#9cc0dc"/><path d="m77 70 16 16 31-35" fill="none" stroke="#123e6b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M14 80 82 128 14 164zM186 80l-68 48 68 36z" fill="#dbeaf4"/><path d="M14 164 92 110q8-6 16 0l78 54z" fill="url(#pa)" stroke="#a9c8de"/></svg><img src="concha.png" alt=""></div><h2>Confirma tu asistencia</h2><p>Tu respuesta me ayuda a preparar todo para recibirte.</p>
+<!-- Confirmación del panel de Invitavale: se dibuja sola -->
+<div id="iv-confirmar" data-placeholder="Déjame un mensaje (opcional)" data-extrano="Les voy a extrañar."></div></section>
+<section class="fin"><h2>Yerianny</h2></section>
+</div>
+<dialog id="l"><img src="lluvia-sobres.jpg" alt="Lluvia de sobres"><button>Cerrar</button></dialog>
+<script src="qrcode.js"></script>
+<script src="mar.js?v=1"></script>
+<script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>
